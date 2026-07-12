@@ -47,11 +47,22 @@ export function Hero() {
           </p>
 
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:justify-center">
-            <Button asChild size="lg" className="h-11 px-6">
-              <Link href="/courses">Explore Courses</Link>
+            <Button
+              render={<Link href="/courses" />}
+              nativeButton={false}
+              size="lg"
+              className="h-11 px-6"
+            >
+              Explore Courses
             </Button>
-            <Button asChild variant="outline" size="lg" className="h-11 px-6">
-              <Link href="/courses">View Courses</Link>
+            <Button
+              render={<Link href="/courses" />}
+              nativeButton={false}
+              variant="outline"
+              size="lg"
+              className="h-11 px-6"
+            >
+              View Courses
             </Button>
           </div>
 
