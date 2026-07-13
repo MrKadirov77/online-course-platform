@@ -35,3 +35,7 @@ export async function getCourses(): Promise<Course[]> {
     image: courseImages[item.id % courseImages.length],
   }));
 }
+export async function getCourseById(id: string) {
+  const { data } = await api.get(`/products/${id}`);
+  return data;
+}
