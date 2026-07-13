@@ -8,11 +8,18 @@ import { Footer } from "@/components/shared/footer";
 import { CourseCard, Course } from "@/components/courses/course-card";
 import { getCourses } from "@/services/course.service";
 
+import { Input } from "@/components/ui/input";
+
 export default function CoursesPage() {
   const [courses, setCourses] = useState<Course[]>([]);
   const [filteredCourses, setFilteredCourses] = useState<Course[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const categories = [
+    "All",
+    ...new Set(courses.map((course) => course.category)),
+  ];
   useEffect(() => {
     async function loadCourses() {
       try {
@@ -29,6 +36,24 @@ export default function CoursesPage() {
     loadCourses();
   }, []);
 
+  useEffect(() => {
+    let filtered = courses;
+
+    if (selectedCategory !== "All") {
+      filtered = filtered.filter(
+        (course) => course.category === selectedCategory
+      );
+    }
+
+    if (search.trim()) {
+      filtered = filtered.filter((course) =>
+        course.title.toLowerCase().includes(search.toLowerCase())
+      );
+    }
+
+    setFilteredCourses(filtered);
+  }, [courses, search, selectedCategory]);
+
   return (
     <>
       <Navbar />
@@ -40,6 +65,28 @@ export default function CoursesPage() {
             <h1 className="text-4xl font-bold tracking-tight">
               Explore Courses
             </h1>
+            <div className="my-8">
+              <Input
+                placeholder="Search courses..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className="h-11 max-w-md"
+              />
+            </div>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  onClick={() => setSelectedCategory(category)}
+                  className={`rounded-full border px-4 py-2 text-sm transition-all ${selectedCategory === category
+                      ? "bg-primary text-primary-foreground"
+                      : "hover:bg-muted"
+                    }`}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
 
             <p className="mt-3 text-muted-foreground">
               Learn modern technologies from industry professionals.

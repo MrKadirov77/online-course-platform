@@ -37,24 +37,24 @@ export function CourseCard({ course, className }: CourseCardProps) {
 
   return (
     <Card
-      className={cn(
-        "gap-0 overflow-hidden py-0 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md",
-        className
-      )}
+     className={cn(
+  "group overflow-hidden rounded-2xl border-0 bg-white/80 dark:bg-zinc-900/80 backdrop-blur shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl",
+  className
+)}
     >
       <div className="relative aspect-video overflow-hidden">
         <img
           src={image}
           alt={title}
-          className="size-full object-cover transition-transform duration-300 group-hover/card:scale-105"
+         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
         />
-        <span className="absolute top-3 left-3 rounded-full border border-border/60 bg-background/90 px-2.5 py-0.5 text-xs font-medium text-foreground backdrop-blur-sm">
+        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold shadow backdrop-blur">
           {category}
         </span>
       </div>
 
       <CardHeader className="gap-1.5 pt-4">
-        <CardTitle className="line-clamp-2 text-base font-semibold">
+        <CardTitle className="line-clamp-2 min-h-[56px] text-lg font-bold">
           {title}
         </CardTitle>
         <CardDescription>{instructor}</CardDescription>
@@ -71,14 +71,16 @@ export function CourseCard({ course, className }: CourseCardProps) {
             {formatStudents(students)}
           </span>
         </div>
-        <span className="text-lg font-semibold text-foreground">${price}</span>
+     <span className="text-2xl font-bold text-primary">
+  ${price}
+</span>
       </CardContent>
 
       <CardFooter className="border-t border-border/60 bg-transparent py-4">
         <Button
           render={<Link href={`/courses/${id}`} />}
           nativeButton={false}
-          variant="outline"
+          variant="default"
           className="w-full"
         >
           View Course
