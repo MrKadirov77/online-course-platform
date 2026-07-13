@@ -31,7 +31,7 @@ export function Hero() {
       <Container className="relative">
         <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center sm:gap-8">
           <span className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-sm font-medium text-primary">
-            Learn from industry experts
+          povered by   Qodirov Samandar 
           </span>
 
           <h1
